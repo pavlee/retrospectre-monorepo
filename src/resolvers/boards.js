@@ -128,8 +128,6 @@ const mutations = {
             
         // TODO replace authorId with authorId from the auth token
 
-        console.log('What does cardItem look like before update?: ', cardItem)
-
         const cardItems = card.items?.map(item => item._doc)
         if (cardItems?.includes(cardItem)) {
             let i = cardItems.indexOf(cardItem);
@@ -140,8 +138,6 @@ const mutations = {
             }
             card.items.splice(i, 0, cardItem)
         }
-
-        console.log('What does cardItem look like after update?: ', cardItem)
 
         await Board.updateOne({ _id: board._id }, board);
         return cardItem;
@@ -213,7 +209,6 @@ const queries = {
     board(parent, args, context, info) {
         return Board.findOne({ _id: args.id })
             .then(board => {
-                console.log("Found board: ", board)
                 return { ...board._doc }
             })
             .catch(err => {

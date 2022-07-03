@@ -25,13 +25,9 @@ const mutations = {
         const user = await User.findOne({ _id: id }).exec()
         let userObj = user._doc
 
-        console.log('User before update: ', userObj)
-
         userObj.name = name
         userObj.surname = surname
         userObj.email = email
-
-        console.log('User after update: ', userObj)
 
         await User.updateOne({ _id: userObj._id }, userObj);
         return userObj;
@@ -60,8 +56,6 @@ const mutations = {
     },
     async removeUserFromTheTeam(parent, args, context, info) {
         const { userId, teamId } = args
-        console.log("UserID: ", userId)
-        console.log("TeamID: ", teamId)
         const userObjectId = new mongoose.Types.ObjectId(userId)
         const teamObjectId = new mongoose.Types.ObjectId(teamId)
 
@@ -69,8 +63,6 @@ const mutations = {
         const userObj = user._doc
         const team = await Team.findOne({ _id: teamObjectId }).exec()
         const teamObj = team._doc
-
-        console.log('User Query: ', userObj)
 
         if (!userObj.teams?.includes(teamObjectId) && !teamObj.members?.includes(userObjectId))
             throw new ApolloError('User is already not a member of the team \'' + teamObj.title + '\'', 'NOT_MEMBER_OF_THE_TEAM')
@@ -103,7 +95,6 @@ const queries = {
     user(parent, args, context, info) {
         return User.findOne(new mongoose.Types.ObjectId(args.id))
             .then(user => {
-                console.log("Found user: ", user)
                 return { ...user._doc }
             })
             .catch(err => {
