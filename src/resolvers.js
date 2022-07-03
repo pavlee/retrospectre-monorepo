@@ -1,7 +1,7 @@
 import userResolvers from "./resolvers/users.js"
 import boardResolvers from "./resolvers/boards.js"
 import teamResolvers from "./resolvers/teams.js"
-import { Team, User, Board } from "./model.js"
+import { Team, User, Board, CardItem } from "./model.js"
 import mongoose from "mongoose"
 
 const resolvers = {
@@ -34,6 +34,12 @@ const resolvers = {
         async teams(parent) {
             let teams = await Team.find({ "_id": { $in: parent.teams } })
             return teams.map(team => ({ ...team._doc }));
+        }
+    },
+    CardItem: {
+        async author(parent) {
+            const author = await User.findOne(new mongoose.Types.ObjectId(parent.author._id))
+            return author._doc
         }
     }
 }

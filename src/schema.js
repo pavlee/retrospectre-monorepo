@@ -68,6 +68,12 @@ const typeDefs = gql`
     masked: Boolean
   }
 
+  input CardItemInput {
+    id: String,
+    text: String,
+    actionItem: Boolean
+  }
+
   type Mutation {
     addUser(name: String!, surname: String!, email: String!) : User,
     updateUser(id: String!, name: String!, surname: String!, email: String!) : User,
@@ -79,7 +85,10 @@ const typeDefs = gql`
     deleteBoard(id: String!) : Board,
     addCard(boardId: String!, card: CardInput!) : Card,
     updateCard(boardId: String!, card: CardInput!) : Card,
-    deleteCard(boardId: String!, cardId: String!) : Board
+    deleteCard(boardId: String!, cardId: String!) : Board,
+    addCardItem(boardId: String!, cardId: String!, cardItem: CardItemInput!) : CardItem,
+    updateCardItem(boardId: String!, cardId: String!, cardItem: CardItemInput!) : CardItem,
+    deleteCardItem(boardId: String!, cardId: String!, id: String!) : CardItem
   }
 
   # The "Query" type is special: it lists all of the available queries that
